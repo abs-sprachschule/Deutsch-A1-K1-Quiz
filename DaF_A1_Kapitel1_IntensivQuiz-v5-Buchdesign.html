@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DaF A1 – Kapitel 1: Ich und die anderen (Intensiv-Training)</title>
+  <style>
+    :root {
+      --paper-bg: #ede9dd;
+      --paper-ring: rgba(214, 208, 192, 0.35);
+      --brand-blue: #0087c1;
+      --brand-blue-dark: #006b99;
+      --brand-blue-soft: rgba(0, 135, 193, 0.10);
+      --surface: rgba(255, 253, 249, 0.94);
+      --surface-soft: rgba(246, 243, 234, 0.92);
+      --text: #222222;
+      --muted: #57534e;
+      --border: #d8d1c1;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+      --err-border: #fca5a5;
+      --shadow: 0 10px 28px -6px rgba(45, 38, 26, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(circle at 88% 36%, transparent 0, transparent 74px, var(--paper-ring) 75px, var(--paper-ring) 77px, transparent 78px, transparent 94px, var(--paper-ring) 95px, var(--paper-ring) 97px, transparent 98px, transparent 114px, var(--paper-ring) 115px, var(--paper-ring) 117px, transparent 118px),
+        linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(226,219,202,0.22) 100%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 44px 48px 44px;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Dezentes Wasserzeichen im Vordergrund (klick-/lesefreundlich) */
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0.08;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url("abs-logo.jpeg");
+      background-repeat: repeat;
+      background-size: 220px auto;
+      background-position: center;
+    }
+
+    /* Links und rechts gespiegelte blaue Linien + Signatur */
+    .book-margin-left,
+    .book-margin-right {
+      position: fixed;
+      bottom: 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 5;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .book-margin-left { left: 10px; }
+    .book-margin-right { right: 10px; }
+
+    .book-margin-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.66rem;
+      letter-spacing: 0.03em;
+      color: var(--brand-blue-dark);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .book-margin-line {
+      width: 2px;
+      height: 140px;
+      background-color: var(--brand-blue);
+      border-radius: 2px;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--brand-blue);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .school-logo {
+      height: 52px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue-dark);
+      border: 1px solid rgba(0, 135, 193, 0.22);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--brand-blue);
+      color: #fff;
+      border-color: var(--brand-blue);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); font-weight: 600; }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err); }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--brand-blue);
+      background: var(--brand-blue);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--brand-blue-dark);
+    }
+
+    .footer-note {
+      position: fixed;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      z-index: 6;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-layer" aria-hidden="true"></div>
+
+  <div class="book-margin-left" aria-hidden="true">
+    <span class="book-margin-text">ABS Sprachzentrum • Kapitel 1</span>
+    <span class="book-margin-line"></span>
+  </div>
+
+  <div class="book-margin-right" aria-hidden="true">
+    <span class="book-margin-text">ABS Sprachzentrum • Kapitel 1</span>
+    <span class="book-margin-line"></span>
+  </div>
+
+  <div class="app">
+    <div class="header">
+      <div class="header-top">
+        <div class="brand-wrap">
+          <img src="abs-logo.jpeg" alt="ABS Sprachzentrum Logo" class="school-logo" />
+          <span class="badge">Deutsch A1 • Kapitel 1 • Intensiv-Training</span>
+        </div>
+        <span id="score-pill" class="badge">Punkte: 0</span>
+      </div>
+      <h1>Ich und die anderen</h1>
+      <p>Interaktives Kapiteltraining zu Begrüßung, Herkunft, Studienfächern, Buchstabieren, Zahlen und Verben.</p>
+      <div class="filter-row" id="filters"></div>
+      <div id="progress"></div>
+    </div>
+
+    <div class="card" id="quiz-card"></div>
+  </div>
+
+  <div class="footer-note">© ABS-Sprachzentrum | Nr. 48 Angle Rue Maamora et Avenue Al Istiqlal, App. 3 | 14000 Kénitra</div>
+
+  <script>
+    const questions = [
+      {
+        module: "Hörverstehen",
+        q: "Gespräch 1 (Track 001): Wie heißt die Deutschlehrerin?",
+        options: ["Christiane Brandt", "Leyla Brunner", "Veronika Möller", "Mia Götz"],
+        answer: 0,
+        explain: "Im ersten Gespräch stellt sich die Lehrerin als Christiane Brandt vor."
+      },
+      {
+        module: "Hörverstehen",
+        q: "Gespräch 1 (Track 001): Woher kommt Tarik Amri?",
+        options: ["Aus der Türkei", "Aus Marokko", "Aus Spanien", "Aus der Schweiz"],
+        answer: 1,
+        explain: "Tarik sagt: „Ich komme aus Marokko.“"
+      },
+      {
+        module: "Hörverstehen",
+        q: "Gespräch 2 (Track 001): Aus welcher Stadt kommt Leyla?",
+        options: ["Casablanca", "Tübingen", "Ankara", "Stuttgart"],
+        answer: 2,
+        explain: "Leyla kommt aus der Türkei, aus Ankara."
+      },
+      {
+        module: "Grammatik",
+        q: "Ergänzen Sie das Verb: „Woher ___ du?“",
+        options: ["kommt", "kommst", "kommen", "komme"],
+        answer: 1,
+        explain: "Bei der 2. Person Singular (du) lautet die Endung regelmäßig -st: du kommst."
+      },
+      {
+        module: "Grammatik",
+        q: "Ergänzen Sie das Verb: „Wie ___ Sie?“ (formell)",
+        options: ["heiße", "heißt", "heißen", "heißest"],
+        answer: 2,
+        explain: "Bei formellem „Sie“ steht im Präsens die Infinitivform: Wie heißen Sie?"
+      },
+      {
+        module: "Wortschatz",
+        q: "Welche Kombination ist richtig: Land – Sprache – Nationalität?",
+        options: [
+          "Marokko – Arabisch – Marokkaner/in",
+          "Die Türkei – Arabisch – Türke/Türkin",
+          "Brasilien – Spanisch – Brasilianer/in",
+          "Großbritannien – Französisch – Engländer/in"
+        ],
+        answer: 0,
+        explain: "Aus Marokko kommt man als Marokkaner / Marokkanerin; eine Amtssprache ist Arabisch."
+      },
+      {
+        module: "Zahlen & Buchstabieren",
+        q: "Track 006 / 008: Welche Zahl folgt nach „neunzehn“?",
+        options: ["achtzehn", "zwanzig", "dreißig", "einundzwanzig"],
+        answer: 1,
+        explain: "Auf 19 (neunzehn) folgt 20 (zwanzig)."
+      },
+      {
+        module: "Zahlen & Buchstabieren",
+        q: "Track 005 / 007: Wie wird der Familienname „Brunner“ buchstabiert?",
+        options: ["B-R-U-N-E-R", "B-R-U-N-N-E-R", "P-R-U-N-N-E-R", "B-R-O-N-N-E-R"],
+        answer: 1,
+        explain: "Mia buchstabiert: B – R – U – N – N – E – R (mit doppeltem N)."
+      },
+      {
+        module: "Leseverstehen",
+        q: "Artikel „14 Sprachen – ein polyglottes Genie“: Wo wohnt Alex Rawlings jetzt?",
+        options: ["In London", "In Tübingen", "In Budapest", "In Madrid"],
+        answer: 2,
+        explain: "Im Text steht, dass Alex jetzt in Budapest in Ungarn wohnt."
+      },
+      {
+        module: "Grammatik",
+        q: "Welche Position hat das konjugierte Verb im deutschen Aussagesatz?",
+        options: ["Position 1", "Position 2", "Position 3", "Am Satzende"],
+        answer: 1,
+        explain: "Im Aussagesatz steht das konjugierte Verb immer auf Position 2."
+      }
+    ];
+
+    const modules = ["Alle", ...new Set(questions.map(x => x.module))];
+    let activeModule = "Alle";
+    let idx = 0;
+    let score = 0;
+    const answered = new Map();
+
+    function getFiltered() {
+      return activeModule === "Alle" ? questions : questions.filter(q => q.module === activeModule);
+    }
+
+    function renderFilters() {
+      const wrap = document.getElementById("filters");
+      wrap.innerHTML = "";
+      modules.forEach(m => {
+        const btn = document.createElement("button");
+        btn.className = "filter-chip" + (m === activeModule ? " active" : "");
+        btn.textContent = m;
+        btn.onclick = () => { activeModule = m; idx = 0; render(); };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function render() {
+      renderFilters();
+      const list = getFiltered();
+      if (idx >= list.length) idx = 0;
+      const item = list[idx];
+      const globalIndex = questions.indexOf(item);
+      const saved = answered.get(globalIndex);
+
+      document.getElementById("progress").textContent =
+        `Rubrik: ${activeModule} • Aufgabe ${idx + 1} von ${list.length}`;
+      document.getElementById("score-pill").textContent = `Punkte: ${score}`;
+
+      const card = document.getElementById("quiz-card");
+      card.innerHTML = `
+        <span class="badge">${item.module}</span>
+        <h2 style="margin:10px 0 6px; font-size:1.1rem;">${item.q}</h2>
+        <div id="opts"></div>
+        <div id="fb"></div>
+        <div class="nav-row">
+          <button class="btn secondary" id="prev">Zurück</button>
+          <button class="btn" id="next">Weiter</button>
+        </div>
+      `;
+
+      const optsEl = document.getElementById("opts");
+      item.options.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = opt;
+        if (saved !== undefined) {
+          b.disabled = true;
+          if (i === item.answer) b.classList.add("correct");
+          else if (i === saved) b.classList.add("wrong");
+        }
+        b.onclick = () => {
+          answered.set(globalIndex, i);
+          if (i === item.answer) score += 1;
+          render();
+        };
+        optsEl.appendChild(b);
+      });
+
+      if (saved !== undefined) {
+        document.getElementById("fb").innerHTML = `
+          <div class="feedback">
+            <strong>${saved === item.answer ? "Richtig!" : "Nicht ganz."}</strong> ${item.explain}
+          </div>`;
+      }
+
+      document.getElementById("prev").onclick = () => {
+        idx = (idx - 1 + list.length) % list.length;
+        render();
+      };
+      document.getElementById("next").onclick = () => {
+        idx = (idx + 1) % list.length;
+        render();
+      };
+    }
+
+    render();
+  </script>
+</body>
+</html>
