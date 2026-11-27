@@ -3,16 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DaF A1 – Kapitel 1: Ich und die anderen (Intensiv-Training)</title>
+  <title>DaF A1 – Kapitel 1: Ich und die anderen</title>
   <style>
     :root {
       --paper-bg: #ede9dd;
-      --paper-ring: rgba(214, 208, 192, 0.35);
       --brand-blue: #0087c1;
       --brand-blue-dark: #006b99;
-      --brand-blue-soft: rgba(0, 135, 193, 0.10);
-      --surface: rgba(255, 253, 249, 0.94);
-      --surface-soft: rgba(246, 243, 234, 0.92);
+      --surface: rgba(255, 253, 249, 0.96);
       --text: #222222;
       --muted: #57534e;
       --border: #d8d1c1;
@@ -31,408 +28,542 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--paper-bg);
-      background-image:
-        radial-gradient(circle at 88% 36%, transparent 0, transparent 74px, var(--paper-ring) 75px, var(--paper-ring) 77px, transparent 78px, transparent 94px, var(--paper-ring) 95px, var(--paper-ring) 97px, transparent 98px, transparent 114px, var(--paper-ring) 115px, var(--paper-ring) 117px, transparent 118px),
-        linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(226,219,202,0.22) 100%);
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(230,225,215,0.3) 100%);
       color: var(--text);
       line-height: 1.55;
-      padding: 20px 44px 48px 44px;
+      padding: 20px 80px 80px 80px; /* Etwas mehr Padding für die Ränder */
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Dezentes Wasserzeichen im Vordergrund (klick-/lesefreundlich) */
-    .watermark-layer {
+    /* Wasserzeichen (3 Instanzen) */
+    .watermark-top, .watermark-mid, .watermark-bottom {
       position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-      opacity: 0.08;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-image: url("abs-logo.jpeg");
-      background-repeat: repeat;
-      background-size: 220px auto;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      max-width: 900px;
+      height: 500px;
+      background-image: url('abs-logo.jpeg');
+      background-size: contain;
+      background-repeat: no-repeat;
       background-position: center;
+      opacity: 0.05;
+      pointer-events: none;
+      z-index: 0;
     }
+    .watermark-top { top: -50px; }
+    .watermark-mid { top: 50%; transform: translate(-50%, -50%); }
+    .watermark-bottom { bottom: -100px; }
 
-    /* Links und rechts gespiegelte blaue Linien + Signatur */
-    .book-margin-left,
-    .book-margin-right {
+    /* Vertikale Schrift und Linien */
+    .margin-rail-left, .margin-rail-right {
       position: fixed;
-      bottom: 34px;
+      top: 50%;
+      transform: translateY(-50%);
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      z-index: 5;
+      align-items: stretch; /* Dies sorgt dafür, dass die Linie genau so lang ist wie der Text */
+      z-index: 15;
       pointer-events: none;
       user-select: none;
     }
 
-    .book-margin-left { left: 10px; }
-    .book-margin-right { right: 10px; }
-
-    .book-margin-text {
+    .margin-rail-text {
       writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-size: 0.66rem;
-      letter-spacing: 0.03em;
-      color: var(--brand-blue-dark);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #000000;
       white-space: nowrap;
-      font-weight: 600;
+      line-height: 1;
+      display: flex;
+      align-items: center;
     }
 
-    .book-margin-line {
-      width: 2px;
-      height: 140px;
+    .margin-rail-line {
+      width: 3px;
       background-color: var(--brand-blue);
-      border-radius: 2px;
+      border-radius: 999px;
     }
 
-    .app {
-      max-width: 780px;
+    /* Links: Erst Schrift, dann Linie */
+    .margin-rail-left { left: 25px; }
+    .margin-rail-left .margin-rail-text {
+      transform: rotate(180deg); /* Damit es von unten nach oben lesbar ist */
+      margin-right: 8px; /* Abstand zur Linie */
+    }
+
+    /* Rechts: Erst Linie, dann Schrift */
+    .margin-rail-right { right: 25px; }
+    .margin-rail-right .margin-rail-text {
+      margin-left: 8px; /* Abstand zur Linie */
+    }
+
+    .book-shell {
+      max-width: 800px;
       margin: 0 auto;
       position: relative;
-      z-index: 1;
+      z-index: 10;
     }
 
-    .header {
+    .paper-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--brand-blue);
       border-radius: 16px;
-      padding: 20px 24px;
       box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      padding: 2.5rem;
+      margin-bottom: 1.25rem;
     }
 
+    /* Header */
     .header-top {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
       flex-wrap: wrap;
+      gap: 1rem;
     }
+    .logo-area { display: flex; align-items: center; gap: 1rem; }
+    .logo-area img { height: 60px; width: auto; object-fit: contain; }
+    
+    .title-area h1 { font-size: 1.3rem; margin: 0; color: #1e293b; }
+    .title-area .badge { display: inline-block; font-size: 0.75rem; font-weight: bold; background: rgba(0,135,193,0.1); color: var(--brand-blue-dark); padding: 2px 10px; border-radius: 99px; margin-bottom: 6px; border: 1px solid rgba(0,135,193,0.25); }
+    
+    .header-right { display: flex; align-items: center; gap: 15px; }
+    
+    .qr-container { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .qr-container img { width: 55px; height: 55px; border: 1px solid var(--border); border-radius: 8px; padding: 3px; background: white; object-fit: contain; }
 
-    .school-logo {
-      height: 52px;
-      width: auto;
-      max-width: 180px;
-      object-fit: contain;
-      display: block;
-      border-radius: 6px;
-      background: #ffffff;
-      padding: 2px;
-    }
+    .score-area { text-align: right; background: #f9f8f4; padding: 10px 20px; border-radius: 12px; border: 1px solid var(--border); }
+    .score-area .label { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); font-weight: bold; }
+    .score-area .val { font-size: 1.3rem; font-weight: 800; color: #1e293b; }
+    .score-area .val span.ok { color: var(--ok); }
+    .reset-btn { margin-top: 6px; background: white; border: 1px solid var(--border); padding: 4px 12px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; width: 100%; font-weight: bold; color: var(--muted); transition: 0.2s; }
+    .reset-btn:hover { background: #f0f0f0; }
 
-    .badge {
-      display: inline-block;
-      background: var(--brand-blue-soft);
-      color: var(--brand-blue-dark);
-      border: 1px solid rgba(0, 135, 193, 0.22);
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
+    /* Rubriken Filter */
+    .categories { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+    .cat-btn { padding: 8px 16px; border-radius: 99px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: #f4f1e8; color: #1e293b; transition: 0.2s; }
+    .cat-btn:hover { background: #e6e0d1; }
+    .cat-btn.active { background: var(--brand-blue); color: white; border-color: var(--brand-blue); }
 
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0;
-    }
+    /* Frage */
+    .question-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .q-num { font-size: 0.9rem; font-weight: bold; background: #1e293b; color: white; padding: 6px 12px; border-radius: 8px; }
+    .q-cat { font-size: 0.9rem; font-weight: bold; background: rgba(0,135,193,0.1); color: var(--brand-blue-dark); padding: 6px 12px; border-radius: 8px; }
+    
+    .q-text { font-size: 1.4rem; font-weight: 700; color: #1e293b; margin: 0 0 2rem 0; line-height: 1.4; }
 
-    .filter-chip {
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
+    /* Audio Box */
+    .audio-box { background: #f9f8f4; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 2rem; }
+    .audio-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .audio-btn { padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: white; color: #1e293b; transition: 0.2s; }
+    .audio-btn:hover { background: #f4f1e8; }
+    .audio-btn.primary { background: var(--brand-blue); color: white; border-color: var(--brand-blue); }
+    .audio-btn.primary:hover { background: var(--brand-blue-dark); }
+    .transcript { margin-top: 12px; padding: 16px; background: white; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; white-space: pre-wrap; color: #333; display: none; }
 
-    .filter-chip.active {
-      background: var(--brand-blue);
-      color: #fff;
-      border-color: var(--brand-blue);
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .opt-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      margin-top: 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 0.96rem;
-      cursor: pointer;
-    }
-
-    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); font-weight: 600; }
+    /* Optionen */
+    .options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 2rem; }
+    .opt-btn { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--border); background: white; text-align: left; cursor: pointer; font-size: 1.05rem; color: #1e293b; transition: all 0.2s; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--brand-blue); background: rgba(0,135,193,0.05); transform: translateX(4px); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: #f4f1e8; border: 1px solid var(--border); font-size: 1rem; font-weight: bold; flex-shrink: 0; }
+    
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); font-weight: bold; }
+    .opt-btn.correct .opt-letter { background: var(--ok); color: white; border-color: var(--ok); }
     .opt-btn.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err); }
+    .opt-btn.wrong .opt-letter { background: var(--err); color: white; border-color: var(--err); }
+    .opt-btn.disabled { opacity: 0.5; background: #f4f1e8; }
 
-    .feedback {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      font-size: 0.92rem;
-    }
+    /* Feedback */
+    .feedback { padding: 20px; border-radius: 12px; font-size: 1rem; margin-bottom: 2rem; }
+    .feedback.ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok); }
+    .feedback.err { background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err); }
+    .feedback .head { font-weight: bold; margin-bottom: 6px; font-size: 1.1rem; }
+    .feedback .desc { color: #333; }
 
-    .nav-row {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 16px;
-      gap: 10px;
-    }
+    /* Weiter Button */
+    .next-btn-container { display: flex; justify-content: flex-end; }
+    .btn-next { padding: 14px 40px; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; background: var(--brand-blue); color: white; border: none; transition: background 0.2s; display: none; }
+    .btn-next:hover { background: var(--brand-blue-dark); }
 
-    .btn {
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--brand-blue);
-      background: var(--brand-blue);
-      color: #fff;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn.secondary {
-      background: transparent;
-      color: var(--brand-blue-dark);
-    }
-
-    .footer-note {
-      position: fixed;
-      bottom: 8px;
-      left: 0;
-      right: 0;
+    /* Footer (Adresse unten) */
+    .fixed-bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(237, 233, 221, 0.95);
+      backdrop-filter: blur(4px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
       text-align: center;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      z-index: 6;
-      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* Ergebnisse */
+    .result-screen { text-align: center; padding: 4rem 1rem; display: none; }
+    .result-screen h2 { font-size: 2.5rem; color: var(--brand-blue-dark); margin-bottom: 1rem; }
+    .result-screen p { font-size: 1.3rem; margin-bottom: 2rem; }
+    .result-screen .btn-next { display: inline-block; }
+
+    @media (max-width: 900px) {
+      body { padding: 10px 20px 80px 20px; }
+      .margin-rail-left, .margin-rail-right { display: none; }
+      .paper-card { padding: 1.5rem; }
+      .q-text { font-size: 1.2rem; }
+      .opt-btn { padding: 12px; font-size: 0.95rem; }
+      .logo-area img { height: 40px; }
+      .header-right { width: 100%; justify-content: space-between; }
     }
   </style>
 </head>
 <body>
-  <div class="watermark-layer" aria-hidden="true"></div>
+  <!-- Wasserzeichen -->
+  <div class="watermark-top"></div>
+  <div class="watermark-mid"></div>
+  <div class="watermark-bottom"></div>
 
-  <div class="book-margin-left" aria-hidden="true">
-    <span class="book-margin-text">ABS Sprachzentrum • Kapitel 1</span>
-    <span class="book-margin-line"></span>
+  <!-- Linke Seite: Erst Schrift, dann Linie -->
+  <div class="margin-rail-left" aria-hidden="true">
+    <span class="margin-rail-text">© ABS-Sprachzentrum | Nr. 48 Angle Rue Maamora et Avenue Al Istiqlal, App. 3 | 14000 Kénitra</span>
+    <span class="margin-rail-line"></span>
   </div>
 
-  <div class="book-margin-right" aria-hidden="true">
-    <span class="book-margin-text">ABS Sprachzentrum • Kapitel 1</span>
-    <span class="book-margin-line"></span>
+  <!-- Rechte Seite: Erst Linie, dann Schrift -->
+  <div class="margin-rail-right" aria-hidden="true">
+    <span class="margin-rail-line"></span>
+    <span class="margin-rail-text">© ABS-Sprachzentrum | Nr. 48 Angle Rue Maamora et Avenue Al Istiqlal, App. 3 | 14000 Kénitra</span>
   </div>
 
-  <div class="app">
-    <div class="header">
+  <div class="book-shell">
+    <!-- Header -->
+    <header class="paper-card" id="main-header">
       <div class="header-top">
-        <div class="brand-wrap">
-          <img src="abs-logo.jpeg" alt="ABS Sprachzentrum Logo" class="school-logo" />
-          <span class="badge">Deutsch A1 • Kapitel 1 • Intensiv-Training</span>
+        <div class="logo-area">
+          <img src="abs-logo.jpeg" alt="ABS Logo">
+          <div class="title-area">
+            <div class="badge">DaF kompakt neu A1 • Kapitel 1</div>
+            <h1>Ich und die anderen</h1>
+          </div>
         </div>
-        <span id="score-pill" class="badge">Punkte: 0</span>
+        
+        <div class="header-right">
+          <!-- QR Code oben links vom Punkte Feld -->
+          <div class="qr-container">
+            <a href="https://instagram.com/abs.sprachzentrum" target="_blank">
+              <img src="qr-code.png" alt="QR Code Instagram">
+            </a>
+          </div>
+          
+          <div class="score-area">
+            <div class="label">Punkte / Max.</div>
+            <div class="val"><span id="score-val" class="ok">0</span> / <span id="max-score-val">45</span></div>
+            <button id="reset-btn" class="reset-btn">Neu starten</button>
+          </div>
+        </div>
       </div>
-      <h1>Ich und die anderen</h1>
-      <p>Interaktives Kapiteltraining zu Begrüßung, Herkunft, Studienfächern, Buchstabieren, Zahlen und Verben.</p>
-      <div class="filter-row" id="filters"></div>
-      <div id="progress"></div>
-    </div>
+      
+      <!-- Rubriken Filter -->
+      <div id="category-tabs" class="categories"></div>
+    </header>
 
-    <div class="card" id="quiz-card"></div>
+    <!-- Fragen Container -->
+    <main id="quiz-container" class="paper-card">
+      <div id="question-view">
+        <div class="question-header">
+          <span class="q-num" id="q-num">Frage 1 / 45</span>
+          <span class="q-cat" id="q-cat">Kategorie</span>
+        </div>
+        
+        <h2 class="q-text" id="q-text">Frage Text...</h2>
+        
+        <div id="audio-container"></div>
+        
+        <div class="options" id="options-container"></div>
+        
+        <div id="feedback-container"></div>
+        
+        <div class="next-btn-container">
+          <button id="next-btn" class="btn-next">Weiter</button>
+        </div>
+      </div>
+
+      <!-- Ergebnis Ansicht -->
+      <div id="result-view" class="result-screen">
+        <h2>Quiz beendet!</h2>
+        <p>Du hast <strong id="final-score">0</strong> von <span id="final-max">45</span> Punkten erreicht.</p>
+        <button class="btn-next" onclick="location.reload()">Nochmal versuchen</button>
+      </div>
+    </main>
   </div>
 
-  <div class="footer-note">© ABS-Sprachzentrum | Nr. 48 Angle Rue Maamora et Avenue Al Istiqlal, App. 3 | 14000 Kénitra</div>
+  <!-- Footer (Adresse unten) -->
+  <div class="fixed-bottom-bar">
+    © ABS-Sprachzentrum | Nr. 48 Angle Rue Maamora et Avenue Al Istiqlal, App. 3 | 14000 Kénitra
+  </div>
 
   <script>
-    const questions = [
-      {
-        module: "Hörverstehen",
-        q: "Gespräch 1 (Track 001): Wie heißt die Deutschlehrerin?",
-        options: ["Christiane Brandt", "Leyla Brunner", "Veronika Möller", "Mia Götz"],
-        answer: 0,
-        explain: "Im ersten Gespräch stellt sich die Lehrerin als Christiane Brandt vor."
-      },
-      {
-        module: "Hörverstehen",
-        q: "Gespräch 1 (Track 001): Woher kommt Tarik Amri?",
-        options: ["Aus der Türkei", "Aus Marokko", "Aus Spanien", "Aus der Schweiz"],
-        answer: 1,
-        explain: "Tarik sagt: „Ich komme aus Marokko.“"
-      },
-      {
-        module: "Hörverstehen",
-        q: "Gespräch 2 (Track 001): Aus welcher Stadt kommt Leyla?",
-        options: ["Casablanca", "Tübingen", "Ankara", "Stuttgart"],
-        answer: 2,
-        explain: "Leyla kommt aus der Türkei, aus Ankara."
-      },
-      {
-        module: "Grammatik",
-        q: "Ergänzen Sie das Verb: „Woher ___ du?“",
-        options: ["kommt", "kommst", "kommen", "komme"],
-        answer: 1,
-        explain: "Bei der 2. Person Singular (du) lautet die Endung regelmäßig -st: du kommst."
-      },
-      {
-        module: "Grammatik",
-        q: "Ergänzen Sie das Verb: „Wie ___ Sie?“ (formell)",
-        options: ["heiße", "heißt", "heißen", "heißest"],
-        answer: 2,
-        explain: "Bei formellem „Sie“ steht im Präsens die Infinitivform: Wie heißen Sie?"
-      },
-      {
-        module: "Wortschatz",
-        q: "Welche Kombination ist richtig: Land – Sprache – Nationalität?",
-        options: [
-          "Marokko – Arabisch – Marokkaner/in",
-          "Die Türkei – Arabisch – Türke/Türkin",
-          "Brasilien – Spanisch – Brasilianer/in",
-          "Großbritannien – Französisch – Engländer/in"
-        ],
-        answer: 0,
-        explain: "Aus Marokko kommt man als Marokkaner / Marokkanerin; eine Amtssprache ist Arabisch."
-      },
-      {
-        module: "Zahlen & Buchstabieren",
-        q: "Track 006 / 008: Welche Zahl folgt nach „neunzehn“?",
-        options: ["achtzehn", "zwanzig", "dreißig", "einundzwanzig"],
-        answer: 1,
-        explain: "Auf 19 (neunzehn) folgt 20 (zwanzig)."
-      },
-      {
-        module: "Zahlen & Buchstabieren",
-        q: "Track 005 / 007: Wie wird der Familienname „Brunner“ buchstabiert?",
-        options: ["B-R-U-N-E-R", "B-R-U-N-N-E-R", "P-R-U-N-N-E-R", "B-R-O-N-N-E-R"],
-        answer: 1,
-        explain: "Mia buchstabiert: B – R – U – N – N – E – R (mit doppeltem N)."
-      },
-      {
-        module: "Leseverstehen",
-        q: "Artikel „14 Sprachen – ein polyglottes Genie“: Wo wohnt Alex Rawlings jetzt?",
-        options: ["In London", "In Tübingen", "In Budapest", "In Madrid"],
-        answer: 2,
-        explain: "Im Text steht, dass Alex jetzt in Budapest in Ungarn wohnt."
-      },
-      {
-        module: "Grammatik",
-        q: "Welche Position hat das konjugierte Verb im deutschen Aussagesatz?",
-        options: ["Position 1", "Position 2", "Position 3", "Am Satzende"],
-        answer: 1,
-        explain: "Im Aussagesatz steht das konjugierte Verb immer auf Position 2."
-      }
+    const CATEGORIES = ["Alle Rubriken", "Hörverstehen", "Leseverstehen", "Grammatik", "Wortschatz"];
+
+    const QUESTIONS = [
+      { id: 1, category: "Hörverstehen", prompt: "Wie begrüßt die Lehrerin Frau Brandt die Kursteilnehmer zu Beginn des Kurses?", audioText: "Guten Morgen. Ich bin Ihre Deutschlehrerin. Ich heiße Christiane Brandt. Und wie heißen Sie?", transcript: "Christiane Brandt: Guten Morgen. Ich bin Ihre Deutschlehrerin. Ich heiße Christiane Brandt. Und wie heißen Sie?", options: ["Mit „Hallo“ (informell)", "Mit „Tschüss“", "Mit „Guten Morgen“ (formell)", "Mit „Grüß dich“"], correctIndex: 2, explanation: "Frau Brandt sagt: „Guten Morgen. Ich bin Ihre Deutschlehrerin.“ Das ist eine formelle Begrüßung." },
+      { id: 2, category: "Hörverstehen", prompt: "Woher kommt Tarik und woher kommt Leyla?", audioText: "Tarik: Ich komme aus Marokko. Leyla: Ich bin aus der Türkei, aus Ankara.", transcript: "Tarik: Ich komme aus Marokko. Leyla: Ich bin aus der Türkei, aus Ankara.", options: ["Tarik kommt aus der Türkei, Leyla aus Marokko.", "Beide kommen aus Marokko.", "Tarik kommt aus Spanien, Leyla aus Deutschland.", "Tarik kommt aus Marokko, Leyla aus der Türkei."], correctIndex: 3, explanation: "Tarik sagt: „Ich komme aus Marokko.“ Leyla sagt: „Ich bin aus der Türkei, aus Ankara.“" },
+      { id: 3, category: "Hörverstehen", prompt: "Wie buchstabiert Alexander seinen Familiennamen „Rath“?", audioText: "Alexander: Mit th. Ich buchstabiere R - A - T - H.", transcript: "Alexander: Mit th. Ich buchstabiere R - A - T - H.", options: ["R - A - T", "R - A - T - H", "R - A - T - T", "R - A - D - H"], correctIndex: 1, explanation: "Alexander sagt: „Mit th. Ich buchstabiere R - A - T - H.“" },
+      { id: 4, category: "Hörverstehen", prompt: "Warum sagt Maik, dass sein Vorname nicht „Mike“ geschrieben wird?", audioText: "Lehrerin: Wie schreibt man das? M - I - K - E? Maik: Nein. M - A - I - K.", transcript: "Lehrerin: Wie schreibt man das? M - I - K - E? Maik: Nein. M - A - I - K.", options: ["Weil er M - A - I - K geschrieben wird, nicht M - I - K - E.", "Weil er Mike geschrieben wird.", "Weil er Maik mit „y“ am Ende schreibt.", "Weil er gar keinen Vornamen hat."], correctIndex: 0, explanation: "Die Lehrerin fragt nach M-I-K-E, Maik korrigiert: „Nein. M - A - I - K.“" },
+      { id: 5, category: "Hörverstehen", prompt: "Was studieren Tarik, Veronika und Rodrigo?", audioText: "Tarik: Ich studiere Elektrotechnik. Veronika: Ich studiere Jura. Rodrigo: Ich studiere Medizin.", transcript: "Tarik: Ich studiere Elektrotechnik. Veronika: Ich studiere Jura. Rodrigo: Ich studiere Medizin.", options: ["Tarik: Jura, Veronika: Medizin, Rodrigo: Elektrotechnik", "Alle drei studieren Medizin.", "Tarik: Elektrotechnik, Veronika: Jura, Rodrigo: Medizin", "Tarik: Informatik, Veronika: Physik, Rodrigo: Chemie"], correctIndex: 2, explanation: "Tarik studiert Elektrotechnik, Veronika Jura, Rodrigo Medizin. Leyla studiert auch Medizin." },
+      { id: 6, category: "Hörverstehen", prompt: "Warum sind Leonie und Mia im Sprachenzentrum?", audioText: "Leonie: Wir lernen Chinesisch. Mia und ich machen im Sommer ein Praktikum in China.", transcript: "Leonie: Wir lernen Chinesisch. Mia und ich machen im Sommer ein Praktikum in China.", options: ["Sie lernen Deutsch für die Universität.", "Sie wollen nach Japan reisen.", "Sie unterrichten Englisch.", "Sie lernen Chinesisch, weil sie im Sommer ein Praktikum in China machen."], correctIndex: 3, explanation: "Leonie erklärt: „Wir lernen Chinesisch. Mia und ich machen im Sommer ein Praktikum in China.“" },
+      { id: 7, category: "Hörverstehen", prompt: "Wie spricht die Lehrerin Frau Brunner an?", audioText: "Lehrerin: Nummer 1 auf der Liste ist Frau Brunner. Frau Brunner, wie ist Ihr Vorname?", transcript: "Lehrerin: Nummer 1 auf der Liste ist Frau Brunner. Frau Brunner, wie ist Ihr Vorname?", options: ["Informell mit „Mia“ und „dein“", "Formell mit „Frau Brunner“ und „Ihr“", "Mit „Grüß dich“", "Mit „Hallo Mia“"], correctIndex: 1, explanation: "Die Lehrerin verwendet die formelle Anrede „Frau Brunner“ und das Possessivpronomen „Ihr“." },
+      { id: 8, category: "Hörverstehen", prompt: "Welche Telefonnummer hat Mia laut Leonie?", audioText: "Leonie: Mia hat die Nummer 0174 3 08 65 26.", transcript: "Leonie: Mia hat die Nummer 0174 3 08 65 26.", options: ["0174 3 08 65 26", "0171 3 34 79 86", "27 34 11 8", "0711 45 33 31"], correctIndex: 0, explanation: "Leonie nennt für Mia: 0174 3 08 65 26." },
+      { id: 9, category: "Hörverstehen", prompt: "Warum hat Lukas eine andere Vorwahl als die anderen in Tübingen?", audioText: "Leonie: Lukas wohnt nicht in Tübingen. Die Vorwahl ist 0711 für Stuttgart und dann 45 33 31.", transcript: "Leonie: Lukas wohnt nicht in Tübingen. Die Vorwahl ist 0711 für Stuttgart und dann 45 33 31.", options: ["Weil Lukas kein Telefon hat.", "Weil Lukas in Österreich wohnt.", "Weil Lukas nicht in Tübingen, sondern in Stuttgart wohnt (Vorwahl 0711).", "Weil Lukas nur ein Handy besitzt."], correctIndex: 2, explanation: "Leonie sagt: „Lukas wohnt nicht in Tübingen. Die Vorwahl ist 0711 für Stuttgart.“" },
+      { id: 10, category: "Hörverstehen", prompt: "Wie verabschiedet sich Rodrigo von Leonie und Mia am Ende des Gesprächs?", audioText: "Rodrigo: Tschüss. Und viel Spaß im Sprachkurs!", transcript: "Rodrigo: Tschüss. Und viel Spaß im Sprachkurs!", options: ["Mit „Guten Tag“", "Mit „Auf Wiedersehen“ (formell)", "Mit „Gute Nacht“", "Mit „Tschüss“ und „Viel Spaß im Sprachkurs!“"], correctIndex: 3, explanation: "Rodrigo sagt: „Tschüss. Und viel Spaß im Sprachkurs!“ – eine informelle Verabschiedung." },
+      
+      { id: 11, category: "Leseverstehen", prompt: "Lesen Sie: „Der Brite Alex Rawlings (23) spricht 14 Sprachen. Seine Muttersprachen sind Englisch und Griechisch.“ – Was ist richtig?", options: ["Alex hat nur eine Muttersprache: Englisch.", "Alex hat zwei Muttersprachen: Englisch und Griechisch.", "Alex spricht insgesamt 14 Muttersprachen.", "Alex ist Grieche und spricht kein Englisch."], correctIndex: 1, explanation: "Im Text steht: „Seine Muttersprachen sind Englisch und Griechisch.“ Er spricht insgesamt 14 Sprachen." },
+      { id: 12, category: "Leseverstehen", prompt: "Was studiert Alex in Oxford und welche Sprachen lernt er dort?", options: ["Er studiert Deutsch und Russisch und lernt auch Jiddisch.", "Er studiert Medizin und lernt Latein.", "Er studiert Jura und lernt Französisch.", "Er studiert Mathematik und lernt Spanisch."], correctIndex: 0, explanation: "Im Text: „In Oxford studiert er Deutsch und Russisch. Er lernt an der Universität auch Jiddisch.“" },
+      { id: 13, category: "Leseverstehen", prompt: "Lesen Sie: Mia kommt aus der Schweiz. Ihre Mutter ist Schweizerin, ihr Vater ist Deutscher. Wo wohnt Mia jetzt?", options: ["In Zürich", "In Bern", "In Tübingen", "In Wien"], correctIndex: 2, explanation: "Im Interview sagt Mia: „Ich wohne in Tübingen.“ Sie kommt ursprünglich aus der Schweiz." },
+      { id: 14, category: "Leseverstehen", prompt: "Wie viele Sprachen spricht man laut Mia in der Schweiz und welche sind das?", options: ["Drei: Deutsch, Französisch und Englisch", "Vier: Deutsch, Französisch, Italienisch und Rätoromanisch", "Zwei: Deutsch und Italienisch", "Fünf: Deutsch, Französisch, Italienisch, Spanisch und Rätoromanisch"], correctIndex: 1, explanation: "Mia erklärt: „In der Schweiz spricht man vier Sprachen: Deutsch, Französisch, Italienisch und Rätoromanisch.“" },
+      { id: 15, category: "Leseverstehen", prompt: "Welche Sprache spricht Mia sehr gut und welche nicht so gut?", options: ["Italienisch sehr gut, Französisch nicht so gut", "Deutsch sehr gut, Englisch nicht so gut", "Spanisch sehr gut, Russisch nicht so gut", "Französisch sehr gut, Italienisch nicht so gut"], correctIndex: 3, explanation: "Mia sagt: „Ich spreche sehr gut Französisch. Aber Italienisch spreche ich nicht so gut.“" },
+      { id: 16, category: "Leseverstehen", prompt: "Was ist der Unterschied zwischen „Vorname“ und „Familienname“?", options: ["Der Vorname ist der persönliche Name (z.B. Mia), der Familienname ist der Nachname (z.B. Brunner).", "Der Vorname ist der Nachname, der Familienname ist der persönliche Name.", "Beide bedeuten dasselbe.", "Der Vorname wird nur formell verwendet."], correctIndex: 0, explanation: "Im Buch steht: „Familienname = Nachname“. Der Vorname ist der Rufname (Mia), der Familienname ist der Nachname (Brunner)." },
+      { id: 17, category: "Leseverstehen", prompt: "Lesen Sie: „Ich komme aus der Schweiz. Meine Mutter ist Schweizerin, mein Vater ist Deutscher.“ – Welche Aussage ist korrekt?", options: ["Die Person hat eine deutsche Mutter und einen schweizerischen Vater.", "Die Person ist in Deutschland geboren.", "Die Person hat eine schweizerische Mutter und einen deutschen Vater.", "Die Person spricht nur Deutsch."], correctIndex: 2, explanation: "Der Text sagt: „Meine Mutter ist Schweizerin, mein Vater ist Deutscher.“" },
+      { id: 18, category: "Leseverstehen", prompt: "Ordnen Sie zu: Welches Studienfach passt zu „Jura“?", options: ["Medizin", "Rechtswissenschaft", "Architektur", "Philosophie"], correctIndex: 1, explanation: "„Jura“ ist das Studium der Rechtswissenschaft." },
+      
+      { id: 19, category: "Grammatik", prompt: "Ergänzen Sie: „Ich ___ Tarik.“", options: ["bist", "ist", "sind", "bin"], correctIndex: 3, explanation: "Das Verb „sein“ lautet in der 1. Person Singular: „ich bin“." },
+      { id: 20, category: "Grammatik", prompt: "Ergänzen Sie: „Woher ___ du?“", options: ["kommst", "kommt", "kommen", "komme"], correctIndex: 0, explanation: "Das Verb „kommen“ lautet in der 2. Person Singular: „du kommst“." },
+      { id: 21, category: "Grammatik", prompt: "Ergänzen Sie: „Wie ___ Sie?“", options: ["heißt", "heißt", "heißen", "heiß"], correctIndex: 2, explanation: "Bei der formellen Anrede „Sie“ verwendet man die Pluralform: „Sie heißen“." },
+      { id: 22, category: "Grammatik", prompt: "Ergänzen Sie: „Ihr ___ viel.“", options: ["arbeitest", "arbeitet", "arbeiten", "arbeite"], correctIndex: 1, explanation: "Das Verb „arbeiten“ lautet in der 2. Person Plural: „ihr arbeitet“." },
+      { id: 23, category: "Grammatik", prompt: "An welcher Position steht das konjugierte Verb in einer W-Frage?", options: ["Position 1", "Position 3", "Am Satzende", "Position 2"], correctIndex: 3, explanation: "In einer W-Frage steht das Fragewort auf Position 1 und das konjugierte Verb auf Position 2 (z.B. „Wie heißt du?“)." },
+      { id: 24, category: "Grammatik", prompt: "An welcher Position steht das konjugierte Verb in einer Ja/Nein-Frage?", options: ["Position 1", "Position 2", "Position 3", "Am Satzende"], correctIndex: 0, explanation: "In einer Ja/Nein-Frage steht das konjugierte Verb ganz am Anfang (Position 1), z.B. „Kommst du aus Spanien?“" },
+      { id: 25, category: "Grammatik", prompt: "An welcher Position steht das konjugierte Verb in einem Aussagesatz?", options: ["Position 1", "Position 3", "Position 2", "Am Satzende"], correctIndex: 2, explanation: "Im deutschen Aussagesatz steht das konjugierte Verb immer auf Position 2 (z.B. „Ich komme aus Marokko.“)." },
+      { id: 26, category: "Grammatik", prompt: "Welche Anrede ist für eine Lehrerin angemessen?", options: ["du", "Sie", "ihr", "man"], correctIndex: 1, explanation: "Lehrer und Fremde werden formell mit „Sie“ angesprochen. „du“ verwendet man für Freunde und Familie." },
+      { id: 27, category: "Grammatik", prompt: "Ergänzen Sie: „Das ist Mia. ___ Vorname ist Mia.“", options: ["Sein", "Dein", "Mein", "Ihr"], correctIndex: 3, explanation: "Mia ist weiblich. Das Possessivpronomen für „sie“ (3. Person Singular Femininum) lautet „ihr“ (Ihr Vorname)." },
+      { id: 28, category: "Grammatik", prompt: "Wo steht „nicht“ im Satz? „Ich komme ___ aus Spanien.“", options: ["nicht", "kein", "nie", "nichts"], correctIndex: 0, explanation: "„nicht“ verneint den Satz. „kein“ wird nur für Nomen verwendet (z.B. „Ich habe kein Auto“)." },
+      { id: 29, category: "Grammatik", prompt: "Ergänzen Sie: „Wo ___ du?“", options: ["wohnt", "wohnst", "wohnen", "wohne"], correctIndex: 1, explanation: "Das Verb „wohnen“ lautet in der 2. Person Singular: „du wohnst“." },
+      { id: 30, category: "Grammatik", prompt: "Ergänzen Sie: „___ studierst du?“", options: ["Wer", "Wo", "Was", "Wie"], correctIndex: 2, explanation: "„Was“ fragt nach einer Sache (z.B. einem Studienfach)." },
+      { id: 31, category: "Grammatik", prompt: "Ergänzen Sie: „___ kommst du?“", options: ["Wohin", "Wo", "Wer", "Woher"], correctIndex: 3, explanation: "„Woher“ fragt nach der Herkunft (z.B. „Woher kommst du?“ – „Aus Marokko.“)." },
+      { id: 32, category: "Grammatik", prompt: "Welcher Satz ist grammatisch korrekt?", options: ["Heute arbeite ich im Supermarkt.", "Heute ich arbeite im Supermarkt.", "Heute arbeiten ich im Supermarkt.", "Ich heute arbeite im Supermarkt."], correctIndex: 0, explanation: "Wenn der Satz mit einer Zeitangabe („Heute“) beginnt, steht das Verb auf Position 2 und das Subjekt folgt danach." },
+      { id: 33, category: "Grammatik", prompt: "Ergänzen Sie: „Er ___ Deutsch.“", options: ["sprechst", "sprechen", "spricht", "spreche"], correctIndex: 2, explanation: "Das Verb „sprechen“ ändert den Vokal in der 3. Person Singular: „er spricht“." },
+      
+      { id: 34, category: "Wortschatz", prompt: "Welche Präposition ist korrekt: „Ich komme ___ Türkei.“", options: ["aus dem", "aus der", "aus den", "aus"], correctIndex: 1, explanation: "Die Türkei ist feminin (die Türkei). Daher: „aus der Türkei“." },
+      { id: 35, category: "Wortschatz", prompt: "Welche Präposition ist korrekt: „Ich komme ___ Iran.“", options: ["aus der", "aus den", "aus dem", "aus"], correctIndex: 2, explanation: "Der Iran ist maskulin (der Iran). Daher: „aus dem Iran“." },
+      { id: 36, category: "Wortschatz", prompt: "Welche Präposition ist korrekt: „Ich komme ___ USA.“", options: ["aus den", "aus der", "aus dem", "aus"], correctIndex: 0, explanation: "Die USA ist Plural (die USA). Daher: „aus den USA“." },
+      { id: 37, category: "Wortschatz", prompt: "Wie liest man die Zahl „0174“ auf Deutsch vor?", options: ["null eins siebzehn vier", "null eins sieben vier", "null eins siebenundvierzig", "null eins vierundsiebzig"], correctIndex: 1, explanation: "Jede Ziffer wird einzeln vorgelesen: null - eins - sieben - vier." },
+      { id: 38, category: "Wortschatz", prompt: "Wie buchstabiert man den Umlaut „ü“?", options: ["o Umlaut", "a Umlaut", "scharfes s", "u Umlaut"], correctIndex: 3, explanation: "Der Umlaut über dem „u“ heißt „u Umlaut“. (ä = a Umlaut, ö = o Umlaut, ß = scharfes s)." },
+      { id: 39, category: "Wortschatz", prompt: "Welches Studienfach beschäftigt sich mit dem Recht und Gesetzen?", options: ["Medizin", "Architektur", "Jura", "Philosophie"], correctIndex: 2, explanation: "„Jura“ ist das Studium der Rechtswissenschaft." },
+      { id: 40, category: "Wortschatz", prompt: "Was ist die weibliche Form von „Lehrer“?", options: ["Lehrerin", "Lehrere", "Lehrfrau", "Lehrling"], correctIndex: 0, explanation: "Die weibliche Form wird durch das Suffix „-in“ gebildet: die Lehrerin." },
+      { id: 41, category: "Wortschatz", prompt: "Wie fragt man formell nach dem Nachnamen?", options: ["Wie ist dein Familienname?", "Wie heißt du?", "Wie ist Ihr Familienname?", "Wie ist Ihr Vorname?"], correctIndex: 2, explanation: "Formell (Sie): „Wie ist Ihr Familienname?“ Informell (du): „Wie ist dein Familienname?“" },
+      { id: 42, category: "Wortschatz", prompt: "Welche Begrüßung ist informell?", options: ["Guten Tag", "Grüß dich", "Guten Morgen", "Auf Wiedersehen"], correctIndex: 1, explanation: "„Grüß dich“ ist eine informelle Begrüßung unter Freunden. „Guten Tag“ ist formell." },
+      { id: 43, category: "Wortschatz", prompt: "Welche Verabschiedung ist informell?", options: ["Auf Wiedersehen", "Guten Tag", "Guten Abend", "Tschüss"], correctIndex: 3, explanation: "„Tschüss“ ist informell. „Auf Wiedersehen“ ist formell." },
+      { id: 44, category: "Wortschatz", prompt: "Tarik kommt aus Marokko. Aus welcher Stadt kommt er?", options: ["Casablanca", "Ankara", "Tübingen", "Stuttgart"], correctIndex: 0, explanation: "Im Dialog sagt Tarik: „Aus Marokko, aus Casablanca.“" },
+      { id: 45, category: "Wortschatz", prompt: "Welches Verb passt: „Ich ___ Deutsch und Englisch.“", options: ["sage", "spreche", "rede", "höre"], correctIndex: 1, explanation: "Sprachen „spricht“ man. „Ich spreche Deutsch und Englisch.“" }
     ];
 
-    const modules = ["Alle", ...new Set(questions.map(x => x.module))];
-    let activeModule = "Alle";
-    let idx = 0;
+    let activeCategory = "Alle Rubriken";
+    let filteredQuestions = [...QUESTIONS];
+    let currentIndex = 0;
     let score = 0;
-    const answered = new Map();
+    let answered = false;
 
-    function getFiltered() {
-      return activeModule === "Alle" ? questions : questions.filter(q => q.module === activeModule);
-    }
+    const categoryTabsEl = document.getElementById("category-tabs");
+    const qNumEl = document.getElementById("q-num");
+    const qCatEl = document.getElementById("q-cat");
+    const qTextEl = document.getElementById("q-text");
+    const optionsContainer = document.getElementById("options-container");
+    const feedbackContainer = document.getElementById("feedback-container");
+    const nextBtn = document.getElementById("next-btn");
+    const audioContainer = document.getElementById("audio-container");
+    const scoreValEl = document.getElementById("score-val");
+    const maxScoreValEl = document.getElementById("max-score-val");
+    const questionView = document.getElementById("question-view");
+    const resultView = document.getElementById("result-view");
+    const finalScoreEl = document.getElementById("final-score");
+    const finalMaxEl = document.getElementById("final-max");
 
-    function renderFilters() {
-      const wrap = document.getElementById("filters");
-      wrap.innerHTML = "";
-      modules.forEach(m => {
+    function renderCategories() {
+      categoryTabsEl.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const count = cat === "Alle Rubriken" ? QUESTIONS.length : QUESTIONS.filter(q => q.category === cat).length;
         const btn = document.createElement("button");
-        btn.className = "filter-chip" + (m === activeModule ? " active" : "");
-        btn.textContent = m;
-        btn.onclick = () => { activeModule = m; idx = 0; render(); };
-        wrap.appendChild(btn);
+        btn.className = "cat-btn " + (activeCategory === cat ? "active" : "");
+        btn.textContent = `${cat} (${count})`;
+        btn.onclick = () => {
+          activeCategory = cat;
+          filterQuestions();
+          renderCategories();
+        };
+        categoryTabsEl.appendChild(btn);
       });
     }
 
-    function render() {
-      renderFilters();
-      const list = getFiltered();
-      if (idx >= list.length) idx = 0;
-      const item = list[idx];
-      const globalIndex = questions.indexOf(item);
-      const saved = answered.get(globalIndex);
+    function filterQuestions() {
+      if (activeCategory === "Alle Rubriken") {
+        filteredQuestions = [...QUESTIONS];
+      } else {
+        filteredQuestions = QUESTIONS.filter(q => q.category === activeCategory);
+      }
+      currentIndex = 0;
+      score = 0;
+      scoreValEl.textContent = "0";
+      maxScoreValEl.textContent = filteredQuestions.length;
+      renderQuestion();
+    }
 
-      document.getElementById("progress").textContent =
-        `Rubrik: ${activeModule} • Aufgabe ${idx + 1} von ${list.length}`;
-      document.getElementById("score-pill").textContent = `Punkte: ${score}`;
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
 
-      const card = document.getElementById("quiz-card");
-      card.innerHTML = `
-        <span class="badge">${item.module}</span>
-        <h2 style="margin:10px 0 6px; font-size:1.1rem;">${item.q}</h2>
-        <div id="opts"></div>
-        <div id="fb"></div>
-        <div class="nav-row">
-          <button class="btn secondary" id="prev">Zurück</button>
-          <button class="btn" id="next">Weiter</button>
-        </div>
-      `;
+    function playAudio(text) {
+      if (!("speechSynthesis" in window)) return;
+      stopSpeech();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "de-DE";
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    }
 
-      const optsEl = document.getElementById("opts");
-      item.options.forEach((opt, i) => {
-        const b = document.createElement("button");
-        b.className = "opt-btn";
-        b.textContent = opt;
-        if (saved !== undefined) {
-          b.disabled = true;
-          if (i === item.answer) b.classList.add("correct");
-          else if (i === saved) b.classList.add("wrong");
-        }
-        b.onclick = () => {
-          answered.set(globalIndex, i);
-          if (i === item.answer) score += 1;
-          render();
-        };
-        optsEl.appendChild(b);
-      });
-
-      if (saved !== undefined) {
-        document.getElementById("fb").innerHTML = `
-          <div class="feedback">
-            <strong>${saved === item.answer ? "Richtig!" : "Nicht ganz."}</strong> ${item.explain}
-          </div>`;
+    function renderQuestion() {
+      if (currentIndex >= filteredQuestions.length) {
+        showResult();
+        return;
       }
 
-      document.getElementById("prev").onclick = () => {
-        idx = (idx - 1 + list.length) % list.length;
-        render();
-      };
-      document.getElementById("next").onclick = () => {
-        idx = (idx + 1) % list.length;
-        render();
-      };
+      answered = false;
+      const q = filteredQuestions[currentIndex];
+
+      qNumEl.textContent = `Frage ${currentIndex + 1} / ${filteredQuestions.length}`;
+      qCatEl.textContent = q.category;
+      qTextEl.textContent = q.prompt;
+
+      audioContainer.innerHTML = "";
+      if (q.audioText && q.transcript) {
+        const audioBox = document.createElement("div");
+        audioBox.className = "audio-box";
+        
+        const ctrl = document.createElement("div");
+        ctrl.className = "audio-controls";
+        
+        const listenBtn = document.createElement("button");
+        listenBtn.className = "audio-btn primary";
+        listenBtn.textContent = "Hören";
+        listenBtn.onclick = () => playAudio(q.audioText);
+        
+        const transBtn = document.createElement("button");
+        transBtn.className = "audio-btn";
+        transBtn.textContent = "Transkript anzeigen";
+        
+        const transDiv = document.createElement("div");
+        transDiv.className = "transcript";
+        transDiv.textContent = q.transcript;
+        
+        transBtn.onclick = () => {
+          if (transDiv.style.display === "none" || transDiv.style.display === "") {
+            transDiv.style.display = "block";
+            transBtn.textContent = "Transkript ausblenden";
+          } else {
+            transDiv.style.display = "none";
+            transBtn.textContent = "Transkript anzeigen";
+          }
+        };
+
+        ctrl.appendChild(listenBtn);
+        ctrl.appendChild(transBtn);
+        audioBox.appendChild(ctrl);
+        audioBox.appendChild(transDiv);
+        audioContainer.appendChild(audioBox);
+      }
+
+      optionsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+        btn.onclick = () => checkAnswer(i);
+        optionsContainer.appendChild(btn);
+      });
+
+      feedbackContainer.innerHTML = "";
+      nextBtn.style.display = "none";
+      questionView.style.display = "block";
+      resultView.style.display = "none";
     }
 
-    render();
+    function checkAnswer(selectedIndex) {
+      if (answered) return;
+      answered = true;
+      
+      const q = filteredQuestions[currentIndex];
+      const allBtns = optionsContainer.querySelectorAll(".opt-btn");
+      const letters = ["A", "B", "C", "D"];
+      
+      allBtns.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.correctIndex) {
+          btn.classList.add("correct");
+        } else if (i === selectedIndex && selectedIndex !== q.correctIndex) {
+          btn.classList.add("wrong");
+        } else {
+          btn.classList.add("disabled");
+        }
+      });
+
+      const isCorrect = selectedIndex === q.correctIndex;
+      if (isCorrect) {
+        score++;
+        scoreValEl.textContent = score;
+      }
+
+      const fb = document.createElement("div");
+      fb.className = "feedback " + (isCorrect ? "ok" : "err");
+      fb.innerHTML = `
+        <div class="head">${isCorrect ? "Richtig gelöst! (+1 Punkt)" : `Nicht ganz – richtig ist ${letters[q.correctIndex]}: „${q.options[q.correctIndex]}“.`}</div>
+        <div class="desc">${q.explanation}</div>
+      `;
+      feedbackContainer.appendChild(fb);
+
+      nextBtn.style.display = "inline-block";
+    }
+
+    function nextQuestion() {
+      stopSpeech();
+      currentIndex++;
+      if (currentIndex < filteredQuestions.length) {
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      questionView.style.display = "none";
+      resultView.style.display = "block";
+      finalScoreEl.textContent = score;
+      finalMaxEl.textContent = filteredQuestions.length;
+    }
+
+    function restartQuiz() {
+      stopSpeech();
+      currentIndex = 0;
+      score = 0;
+      scoreValEl.textContent = "0";
+      maxScoreValEl.textContent = filteredQuestions.length;
+      questionView.style.display = "block";
+      resultView.style.display = "none";
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    nextBtn.onclick = nextQuestion;
+    document.getElementById("reset-btn").onclick = restartQuiz;
+
+    // Initial starten
+    renderCategories();
+    renderQuestion();
   </script>
 </body>
 </html>
