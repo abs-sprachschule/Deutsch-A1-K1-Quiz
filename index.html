@@ -31,31 +31,29 @@
       background-image: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(230,225,215,0.3) 100%);
       color: var(--text);
       line-height: 1.55;
-      padding: 20px 80px 80px 80px; /* Etwas mehr Padding für die Ränder */
+      padding: 20px 80px 80px 80px;
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Wasserzeichen (3 Instanzen) */
-    .watermark-top, .watermark-mid, .watermark-bottom {
+    /* Wasserzeichen (NUR in der Mitte, im Vordergrund) */
+    .watermark-mid {
       position: fixed;
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%);
-      width: 80%;
-      max-width: 900px;
-      height: 500px;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 1000px;
+      height: 600px;
       background-image: url('abs-logo.jpeg');
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center;
-      opacity: 0.05;
+      opacity: 0.08;
       pointer-events: none;
-      z-index: 0;
+      z-index: 50;
     }
-    .watermark-top { top: -50px; }
-    .watermark-mid { top: 50%; transform: translate(-50%, -50%); }
-    .watermark-bottom { bottom: -100px; }
 
     /* Vertikale Schrift und Linien */
     .margin-rail-left, .margin-rail-right {
@@ -63,7 +61,7 @@
       top: 50%;
       transform: translateY(-50%);
       display: flex;
-      align-items: stretch; /* Dies sorgt dafür, dass die Linie genau so lang ist wie der Text */
+      align-items: stretch;
       z-index: 15;
       pointer-events: none;
       user-select: none;
@@ -90,14 +88,14 @@
     /* Links: Erst Schrift, dann Linie */
     .margin-rail-left { left: 25px; }
     .margin-rail-left .margin-rail-text {
-      transform: rotate(180deg); /* Damit es von unten nach oben lesbar ist */
-      margin-right: 8px; /* Abstand zur Linie */
+      transform: rotate(180deg);
+      margin-right: 8px;
     }
 
     /* Rechts: Erst Linie, dann Schrift */
     .margin-rail-right { right: 25px; }
     .margin-rail-right .margin-rail-text {
-      margin-left: 8px; /* Abstand zur Linie */
+      margin-left: 8px;
     }
 
     .book-shell {
@@ -223,10 +221,8 @@
   </style>
 </head>
 <body>
-  <!-- Wasserzeichen -->
-  <div class="watermark-top"></div>
+  <!-- Wasserzeichen (Nur Mitte, Vordergrund) -->
   <div class="watermark-mid"></div>
-  <div class="watermark-bottom"></div>
 
   <!-- Linke Seite: Erst Schrift, dann Linie -->
   <div class="margin-rail-left" aria-hidden="true">
